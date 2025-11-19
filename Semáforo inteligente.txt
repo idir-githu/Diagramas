@@ -1,0 +1,26 @@
+#Semáforo inteligente
+print("--- Control del Semáforo ---")
+
+#Pedir nivel de tráfico                                                  #lower es un metodo de cadena que convierte todos los caracteres de una cadena a minúsculas
+nivel_trafico = input("Introduce el nivel de tráfico (alto, medio, bajo):").lower()
+
+#Almacenar la duracion
+duracion_verde = 0
+
+#Determinar la duración según el nivel de tráfico
+if nivel_trafico == "alto":
+    # Si tráfico alto -> Luz verde = 60 s
+    duracion_verde = 60
+
+elif nivel_trafico == "medio":
+    # Si tráfico medio -> Luz verde = 40 s
+    duracion_verde = 40
+
+elif nivel_trafico == "bajo":
+    # Si el tráfico bajo -> Luz verde 20 s
+    duracion_verde = 20
+
+#Mostrar duración del verde
+print(f"\nLa duración de la luz verde será de {duracion_verde} segundos.")
+
+#Fin

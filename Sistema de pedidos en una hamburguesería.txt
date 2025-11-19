@@ -1,0 +1,56 @@
+def mostrar_menu():
+    """Muestra el menú de opciones disponibles."""
+    print("\n--- TPV V1.0 ---")
+    print("1. Hamburguesa (5.00 €)")
+    print("2. Patatas (2.00 €)")
+    print("3. Refresco (1.50 €)")
+    print("0. Terminar pedido")
+    print("----------------")
+
+def procesar_pedido():
+
+    #los productos en un diccionario para escalabilidad
+    productos = {
+        '1': {'nombre': 'Hamburguesa', 'precio': 5.00},
+        '2': {'nombre': 'Patatas', 'precio': 2.00},
+        '3': {'nombre': 'Refresco', 'precio': 1.50},
+    }
+    
+    total_acumulado = 0.0
+    
+    while True:
+        mostrar_menu()
+        
+        # Pedimos la entrada del usuario y eliminamos espacios
+        opcion = input("Introduce la opción deseada (1, 2, 3 o 0 para finalizar): ").strip()
+        
+        if opcion in productos:
+            # Si la opción es válida, sumamos el precio al total
+            precio = productos[opcion]['precio']
+            total_acumulado += precio
+            print(f"[INFO] Añadido: {productos[opcion]['nombre']} | Subtotal: {total_acumulado:.2f} €")
+        
+        elif opcion == '0':
+            # Opción de salida, rompemos el bucle
+            print("[INFO] Procesando cierre de pedido.")
+            break
+        
+        else:
+            # Manejamos entradas no numéricas o fuera de rango
+            print("[ERROR] Opción no válida. Por favor, introduce un número del 0 al 3.")
+    
+    # Devolvemos el total final para que la función principal lo muestre
+    return total_acumulado
+
+# --- Punto de entrada principal del script ---
+if __name__ == "__main__":
+    print("Iniciando aplicación TPV...")
+    
+    # Llamamos a la función principal que maneja todo el proceso
+    precio_final = procesar_pedido()
+    
+    # Mostramos el resultado final con formato de dos decimales
+    print("\n==================================")
+    print(f"  TOTAL DEL PEDIDO: {precio_final:.2f} €")
+    print("==================================")
+    print("Fin del programa. Vuelva pronto.")

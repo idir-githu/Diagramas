@@ -1,0 +1,32 @@
+#Pedir sueldo mensual
+try:
+    sueldo_mensual = float(input("Introduce tu sueldo mensual (€): "))
+except ValueError:
+    print("Error: Ingresa un número válido para el sueldo.")
+    exit()
+
+#Pedir gastos de comida, transporte y ocio
+try:
+    gastos_comida = float(input("Introduce tus gastos de comida (€): "))
+    gastos_transporte = float(input("Introduce tus gastos de transporte (€): "))
+    gastos_ocio = float(input("Introduce tus gastos de ocio (€): "))
+except ValueError:
+    print("Error: Ingresa número válidos para los gastos.")
+    exit()
+
+#Total de gasto
+total_gastos = gastos_comida + gastos_transporte + gastos_ocio
+
+print(f"\nEl total de gastos calculados: {total_gastos:.2f}€")
+
+#Comparar sueldo con gastos
+diferencia = sueldo_mensual - total_gastos
+
+#Mostrar el resultado correspondiente
+if sueldo_mensual > total_gastos:
+    print(f"Tienes ahorro de {abs(diferencia):.2f}€")
+elif sueldo_mensual == total_gastos:
+    print("Has gastado justo todo tu sueldo")
+else:
+    print(f"Te faltan {abs(diferencia):.2f}€ para cubrir todos tus gastos")
+#Fin
